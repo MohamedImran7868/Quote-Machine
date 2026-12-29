@@ -1,66 +1,25 @@
 import { useState } from "react";
-import { FaTwitter } from "react-icons/fa";
-import { fetchRandomQuote } from "./quoteApi.js";
+import CategoryPicker from "./CategoryPicker.jsx";
+import QuoteList from "./QuoteList.jsx";
 
 function QuoteMachine() {
-    const [quoteData, setQuoteData] = useState({
-        quote: "Click for a quote",
-        author: "Dev"
-    });
-    const [fade, setFade] = useState(true);
-
-    function quoteGenerator() {
-        return fetchRandomQuote()
-        .catch(error => {
-            console.error("Error fetching quote:", error);
-            return {
-                quote: "Failed to load quote",
-                author: "Error"
-            };
-        });
-    }
-
-    function nextQuote() {
-        // Start fade out immediately
-        setFade(false);
-        
-        // Start both the API call and fade timer simultaneously
-        const apiCall = quoteGenerator();
-        const fadeTimer = new Promise(resolve => setTimeout(resolve, 400));
-        
-        // When both complete, update quote and fade in
-        Promise.all([apiCall, fadeTimer])
-            .then(([newQuote]) => {
-                setQuoteData(newQuote);
-                setFade(true);
-            });
-    }
-
-    const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
-        `"${quoteData.quote}" - ${quoteData.author}`
-    )}`;
+    const [category, setCategory] = useState("");
+    const [refreshCount, setRefreshCount] = useState(0);
 
     return (
-        <div>
-            <div id="quote-box" className="quote-box">
-                <div id="text" className={`text ${fade ? "fade-in" : "fade-out"}`}>
-                    {quoteData.quote}
-                </div>
-                <span id="author" className={`author ${fade ? "fade-in" : "fade-out"}`}>
-                    -{quoteData.author}
-                </span>
-                <div className="btn-container">
-                    <button id="new-quote" className="new-quote btn" onClick={nextQuote}>
-                        New Quote
-                    </button>
-                    <button className="btn">
-                        <a id="tweet-quote" className="tweet-quote" href={tweetUrl} target="_top" rel="noopener noreferrer">
-                            <FaTwitter />
-                        </a>
+        <main className="quote-machine">
+            <header className="page-header">
+                <h1>Quote Machine</h1>
+                <div className="controls">
+                    <CategoryPicker value={category} onChange={setCategory} />
+                    <button className="btn" onClick={() => setRefreshCount(count => count + 1)}>
+                        New quotes
                     </button>
                 </div>
-            </div>
-        </div>
+            </header>
+            {/* A new key starts a fresh list whenever the category changes or the user refreshes. */}
+            <QuoteList key={`${category}-${refreshCount}`} category={category} />
+        </main>
     );
 }
 
