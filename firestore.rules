@@ -1,0 +1,42 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function isText(value, maxLength) {
+      return value is string && value.size() > 0 && value.size() <= maxLength;
+    }
+
+    // Everything a person saves lives under their own user id, and only they can reach it.
+    match /users/{userId}/collections/{collectionId} {
+      function isValidCollection() {
+        let data = request.resource.data;
+        return data.keys().hasOnly(['name', 'createdAt'])
+          && isText(data.name, 60)
+          && data.createdAt is timestamp;
+      }
+
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isValidCollection();
+
+      match /quotes/{quoteId} {
+        function isValidQuote() {
+          let data = request.resource.data;
+          return data.keys().hasOnly(['quote', 'author', 'createdAt'])
+            && isText(data.quote, 2000)
+            && isText(data.author, 200)
+            && data.createdAt is timestamp;
+        }
+
+        allow read, delete: if isOwner(userId);
+        // The collection must still exist, so a quote can't be saved into a deleted one.
+        allow create, update: if isOwner(userId)
+          && isValidQuote()
+          && exists(/databases/$(database)/documents/users/$(userId)/collections/$(collectionId));
+      }
+    }
+  }
+}
