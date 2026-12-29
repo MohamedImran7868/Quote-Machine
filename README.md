@@ -6,7 +6,8 @@ A simple web application that generates random inspirational quotes with the opt
 
 ## Features  
 
-- Generates random quotes with author information  
+- Shows several random quotes at once, with their authors  
+- Browse quotes by category and load more as you go  
 - One-click tweet functionality  
 - Clean, responsive design  
 - Smooth animations between quotes  
