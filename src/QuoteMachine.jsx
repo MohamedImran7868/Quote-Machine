@@ -1,9 +1,8 @@
-import React, { useState, useRef } from "react";
+import { useState } from "react";
 import { FaTwitter } from "react-icons/fa";
+import { fetchRandomQuote } from "./quoteApi.js";
 
 function QuoteMachine() {
-    document.title = "Imran's Quote Machine";
-
     const [quoteData, setQuoteData] = useState({
         quote: "Click for a quote",
         author: "Dev"
@@ -11,16 +10,7 @@ function QuoteMachine() {
     const [fade, setFade] = useState(true);
 
     function quoteGenerator() {
-        return fetch("https://api.api-ninjas.com/v1/quotes", {
-            headers: {
-                'X-Api-Key': 'YRHakSbOF9rZxkJGuU5L/g==or1VcF77YD0Az0qf'
-            }
-        })
-        .then(response => response.json())
-        .then(data => ({
-            quote: data[0].quote,
-            author: data[0].author
-        }))
+        return fetchRandomQuote()
         .catch(error => {
             console.error("Error fetching quote:", error);
             return {
