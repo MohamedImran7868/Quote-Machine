@@ -33,8 +33,17 @@ body {
   font-weight: 600;
 }
 
+.controls {
+  margin-bottom: 24px;
+}
+
 .controls,
-.category-picker {
+.category-picker,
+.account,
+.tabs,
+.quote-actions,
+.collection-header,
+.dialog-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -109,6 +118,153 @@ body {
   height: 20px;
 }
 
+/* Tabs for pages and collections */
+.tab {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font: inherit;
+  color: #2f4d7a;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.tab:hover {
+  border-color: #7d8ba1;
+}
+
+.tab[aria-current] {
+  background-color: white;
+  border-color: #7d8ba1;
+  font-weight: 600;
+}
+
+/* Collections */
+.collections-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.collection-header {
+  margin-bottom: 16px;
+}
+
+.collection-header h2,
+.collection-header p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.own-quote-form {
+  max-width: 600px;
+  margin-top: 30px;
+}
+
+.own-quote-form h3 {
+  margin: 0;
+}
+
+/* Forms */
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.form label,
+.name-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form label {
+  width: 100%;
+}
+
+.form p {
+  margin: 0;
+}
+
+.name-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  background-color: white;
+  border: 1px solid #7d8ba1;
+  border-radius: 6px;
+  padding: 11px 12px;
+  width: 100%;
+}
+
+.error {
+  color: #a3261b;
+}
+
+/* Dialogs */
+.dialog {
+  width: min(440px, calc(100vw - 32px));
+  border: none;
+  border-radius: 12px;
+  padding: 24px;
+  color: inherit;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.dialog::backdrop {
+  background-color: rgba(20, 30, 50, 0.5);
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dialog-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.dialog .form {
+  margin-top: 20px;
+}
+
+.dialog-links {
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.save-list {
+  list-style: none;
+  margin: 16px 0;
+  padding: 0;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.save-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+}
+
 /* Loading, error and end-of-list messages */
 .list-status {
   display: flex;
@@ -142,6 +298,18 @@ body {
 .btn:disabled {
   opacity: 0.6;
   cursor: default;
+}
+
+.btn-wide {
+  width: 100%;
+}
+
+.btn-danger {
+  background-color: #a3261b;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #841c13;
 }
 
 .link-btn {

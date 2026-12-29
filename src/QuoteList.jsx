@@ -8,15 +8,23 @@ function getErrorMessage(error) {
         : "Couldn't load quotes. Check your connection and try again.";
 }
 
-function QuoteList({ category }) {
+function QuoteList({ category, onSave }) {
     const { quotes, isLoading, error, hasMore, loadMore, retry } = useQuotes(category);
     const isEmpty = quotes.length === 0;
 
     return (
         <section aria-label="Quotes" aria-busy={isLoading}>
             <ul className="quote-list">
-                {quotes.map(({ id, quote, author }) => (
-                    <QuoteCard key={id} quote={quote} author={author} />
+                {quotes.map(quote => (
+                    <QuoteCard key={quote.id} quote={quote.quote} author={quote.author}>
+                        <button
+                            className="link-btn"
+                            aria-label={`Save this quote by ${quote.author}`}
+                            onClick={() => onSave(quote)}
+                        >
+                            Save
+                        </button>
+                    </QuoteCard>
                 ))}
             </ul>
 
